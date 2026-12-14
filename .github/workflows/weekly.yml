@@ -1,0 +1,82 @@
+name: Weekly blocklist
+
+on:
+  schedule:
+    - cron: '17 9 * * 1' # Monday at 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-blocklist
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Test and rebuild against the previous snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s domains.txt
+          python3 -m unittest discover -s tests -v
+          python3 build.py --output domains.txt
+          echo "TAG=weekly-$(date -u +%F)-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+
+      - name: Verify the snapshot and prepare release notes
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum domains.txt report.json THIRD_PARTY_NOTICES.txt LICENSE > SHA256SUMS
+          python3 - <<'PY' > "$RUNNER_TEMP/notes.md"
+          import hashlib, json, os, subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          data = Path("domains.txt").read_bytes()
+          rows = data.decode("ascii").splitlines()
+          before = set(subprocess.check_output(["git", "show", "HEAD:domains.txt"], text=True).splitlines())
+          after = set(rows)
+          report = json.loads(Path("report.json").read_text())
+          expected = {
+              "sha256": hashlib.sha256(data).hexdigest(),
+              "count": len(rows),
+              "added": len(after - before),
+              "removed": len(before - after),
+          }
+          if not rows or rows != sorted(after) or any(report[k] != v for k, v in expected.items()):
+              raise SystemExit("Snapshot or report mismatch. Check domains.txt and report.json.")
+          built = datetime.fromisoformat(report["generated_at"]).astimezone(timezone.utc)
+          base = f'{os.environ["GITHUB_SERVER_URL"]}/{os.environ["GITHUB_REPOSITORY"]}/releases/download'
+          url = f'{base}/{os.environ["TAG"]}'
+          print(f'**{len(rows):,} domains** · {built:%Y-%m-%d %H:%M UTC} · {expected["added"]:,} added · {expected["removed"]:,} removed')
+          print(f'\n[Download domains.txt]({url}/domains.txt) · [Build report]({url}/report.json) · [Checksums]({url}/SHA256SUMS)')
+          PY
+
+      - name: Commit the snapshot and publish a versioned release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          day=$(date -u +%F)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- domains.txt report.json
+          if ! git diff --cached --quiet -- domains.txt report.json; then
+            git commit -m "Refresh disposable email domains for $day" -- domains.txt report.json
+          fi
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+          gh release create "$TAG" --latest --target "$(git rev-parse HEAD)" \
+            --title "Temporary email domains · $day" --notes-file "$RUNNER_TEMP/notes.md" \
+            domains.txt report.json SHA256SUMS THIRD_PARTY_NOTICES.txt LICENSE
+          cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"
