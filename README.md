@@ -1,12 +1,12 @@
 # Alen’s Temporary Email Domains List
 
-A free **disposable email domain blocklist** for signup checks, fraud review and security research. Download one lowercase domain per line, check an address locally or build a custom list with Python.
+A free **disposable email domain blocklist** for signup checks, fraud review and security research. Download the weekly TXT file, check addresses locally or build a custom list with Python. The file contains one lowercase domain per line.
 
 [Download the latest TXT](https://github.com/alenperic/Temporary-Email-List-Generator/releases/latest/download/domains.txt) · [Browse domains](domains.txt) · [Release history](https://github.com/alenperic/Temporary-Email-List-Generator/releases) · [Build report](report.json)
 
 ## Get weekly updates
 
-Every Monday at 09:17 UTC, GitHub Actions checks the source feeds. A successful run publishes a dated release with the full list, a change summary, SHA-256 checksums and source notices. The first release runs when this workflow lands on the main branch.
+Every Monday at 09:17 UTC, GitHub Actions checks the source feeds. A successful run publishes a dated release with the full list, a change summary, SHA-256 checksums and source notices.
 
 - **GitHub notifications** — Select **Watch → Custom → Releases → Apply** on this repository. To receive links by email, enable email for watched repositories in your [notification settings](https://github.com/settings/notifications).
 - **Feed reader** — Subscribe to the [Atom feed](https://github.com/alenperic/Temporary-Email-List-Generator/releases.atom).
@@ -16,7 +16,7 @@ Every Monday at 09:17 UTC, GitHub Actions checks the source feeds. A successful 
 curl -fL https://github.com/alenperic/Temporary-Email-List-Generator/releases/latest/download/domains.txt -o domains.next.txt
 ```
 
-Keep your previous copy until the new file passes your checks. For a reproducible version, download the assets of one dated release and run `sha256sum -c SHA256SUMS` in that directory. On macOS use `shasum -a 256 -c SHA256SUMS`. Until the first release, [domains.txt](domains.txt) contains the initial snapshot.
+Keep your previous copy until the new file passes your checks. For a reproducible version, download the assets of one dated release and run `sha256sum -c SHA256SUMS` in that directory. On macOS use `shasum -a 256 -c SHA256SUMS`. After verification, rename `domains.next.txt` to `domains.txt`.
 
 ## Use the list
 
@@ -72,7 +72,7 @@ printf '%s\n' example.org > .local/partners.txt
 python3 build.py --sources .local/feeds.txt --allowlist .local/partners.txt --output .local/custom.txt
 ```
 
-The extra allowlist extends all built-in protections. Keep one domain per line. Use direct sources you trust and have rights to reuse. Do not paste secrets or private email addresses into source files. Only domain feeds are downloaded. Local allowlist entries stay local.
+The extra allowlist extends all built-in protections. Keep one domain per line. Use direct sources you trust and have rights to reuse. Do not paste secrets or private email addresses into source files. The builder downloads the feeds, rankings and public suffix rules. It never uploads your allowlist.
 
 The output includes a matching JSON report. Reusing the same output file enables the change check against its previous contents. For a large legitimate change, generate a separately named candidate, inspect the diff and investigate the source before replacing the baseline.
 

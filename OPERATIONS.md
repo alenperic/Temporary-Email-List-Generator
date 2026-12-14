@@ -37,12 +37,20 @@ git push origin main
 
 Confirm the latest download matches the restored file. Correct the cause, add a regression test, run `python3 -m unittest discover -s tests -v`, then run `gh workflow enable weekly.yml` and trigger a new build. Existing downloads and pinned versions remain unchanged.
 
-For a GitHub Pages site, fetch the current data at runtime or deploy explicitly. [Bot pushes do not trigger another workflow](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow).
+## Record a reviewed change
 
-## Website
+For a new protection, update the allowlist and add a regression case first. Use a branch so the diff is easy to review.
 
-Publish `main` → `/docs` through GitHub Pages after the first valid release. Configure the custom domain in [Pages settings](https://github.com/alenperic/Temporary-Email-List-Generator/settings/pages) before pointing the DNS CNAME for `blocklist` at `alenperic.github.io`. Leave the apex domain unchanged. Confirm the DNS check, enforce HTTPS and verify the download before linking the homepage. Remove the DNS record before disabling Pages to avoid a dangling CNAME.
+```sh
+git switch main
+git pull --ff-only origin main
+git switch -c fix/protect-mail-provider
+# Update allowlist.txt and tests/test_build.py.
+python3 -m unittest discover -s tests -v
+git add -- allowlist.txt tests/test_build.py
+git diff --cached --check
+git commit -m "Protect verified mail provider and its subdomains"
+git push -u origin fix/protect-mail-provider
+```
 
-The checker downloads `domains.txt` and `report.json` from the main branch and verifies the count and SHA-256 in the browser. A mixed cache or missing file disables checks. The download points to the latest release. If publishing fails after a push, resolve the mismatch before promoting the site.
-
-For local review, serve the static directory with `python3 -m http.server 8000 --directory docs --bind 127.0.0.1`. The default checker requires the snapshot on the remote main branch. Do not enable Pages on a fork with the original custom domain.
+After the change is merged, use the manual release option for urgent corrections. Check that the domain is absent from both the new asset and the repository copy.
