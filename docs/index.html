@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Temporary Email Domain Blocklist (.txt) | Alen Peric</title>
+<meta name="description" content="Download a free disposable email domain blocklist, check a domain in your browser or subscribe to weekly GitHub releases. Includes a Python list builder.">
+<meta name="theme-color" content="#052f2a">
+<link rel="canonical" href="https://blocklist.alenperic.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Temporary email domain blocklist | Alen Peric">
+<meta property="og:description" content="Check disposable email domains locally or download a free, weekly text list.">
+<meta property="og:url" content="https://blocklist.alenperic.com/">
+<link rel="icon" href="envelope.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"Alen’s Temporary Email Domains List","url":"https://blocklist.alenperic.com/","description":"An exact-match list of temporary email domains, rebuilt weekly from public feeds and filtered against protected domains.","creator":{"@type":"Person","name":"Alen Peric","url":"https://alenperic.com/"},"distribution":{"@type":"DataDownload","encodingFormat":"text/plain","contentUrl":"https://github.com/alenperic/Temporary-Email-List-Generator/releases/latest/download/domains.txt"},"license":"https://github.com/alenperic/Temporary-Email-List-Generator/blob/main/THIRD_PARTY_NOTICES.txt"}
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.7 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.3a11.3 11.3 0 0 1 5.9 0c2.2-1.6 3.2-1.3 3.2-1.3.7 1.7.3 2.9.1 3.2.8.9 1.3 1.9 1.3 3.2 0 4.4-2.8 5.4-5.4 5.7.4.3.8 1.1.8 2.1v3.4c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+ <symbol id="bell" viewBox="0 0 24 24"><path d="M5.5 10a6.5 6.5 0 1 1 13 0c0 5 2 5.5 2 7.5h-17c0-2 2-2.5 2-7.5ZM10 21q2 2 4 0M12 2v1"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="loop" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+</svg>
+<header><nav class="wrap" aria-label="Main">
+ <a class="brand" href="https://alenperic.com/"><span class="monogram">AP</span>Alen Peric</a>
+ <div class="navlinks"><a href="#checker">Check a domain</a><a href="#method">Methodology</a><a class="github" href="https://github.com/alenperic/Temporary-Email-List-Generator"><svg aria-hidden="true"><use href="#git"/></svg>GitHub</a></div>
+</nav></header>
+<main>
+ <section class="hero"><div class="wrap layout">
+  <div class="copy">
+   <p class="eyebrow"><span></span>Free security tool</p>
+   <h1>Temporary email<br><span>domain blocklist</span></h1>
+   <p class="lead">Spot disposable email addresses at signup. Download the plain text list or subscribe to weekly updates.</p>
+   <div class="actions"><a id="download-list" class="button primary" href="https://github.com/alenperic/Temporary-Email-List-Generator/releases/latest/download/domains.txt" download="domains.txt"><svg aria-hidden="true"><use href="#download"/></svg>Download .txt</a>
+    <button class="button secondary" id="subscribe"><svg aria-hidden="true"><use href="#bell"/></svg>Subscribe</button></div>
+   <div class="meta" id="meta" aria-live="polite"><svg aria-hidden="true"><use href="#loop"/></svg><span id="status">Weekly releases on GitHub</span></div>
+  </div>
+  <img class="art" src="envelope.svg" alt="" width="580" height="434">
+ </div></section>
+ <section class="check" id="checker"><div class="wrap checkrow">
+  <div><h2>Check a domain</h2><p class="privacy"><svg aria-hidden="true"><use href="#lock"/></svg>Lookups stay in your browser.</p></div>
+  <div class="lookup">
+   <form id="lookup" role="search" autocomplete="off">
+    <svg aria-hidden="true"><use href="#search"/></svg>
+    <input id="domain" type="text" aria-label="Email domain" maxlength="254" placeholder="Enter a domain, e.g. gmail.com" required autocapitalize="off" spellcheck="false">
+    <button class="button dark" id="check" disabled>Check</button>
+   </form>
+   <div id="result" role="status" aria-live="polite"></div>
+   <div class="examples">Try <button type="button">yopmail.com</button><button type="button">gmail.com</button></div>
+  </div>
+ </div></section>
+ <section id="method" class="wrap details">
+  <div><p class="eyebrow"><span></span>Methodology</p><h2>How the list works</h2>
+   <p>Use exact domain matches to flag a signup for review. A temporary address alone doesn’t prove abuse.</p>
+   <a class="textlink" href="https://github.com/alenperic/Temporary-Email-List-Generator#build-your-own-list">Build your own list with Python</a>
+  </div>
+  <div class="faq">
+   <details open><summary>What qualifies a domain?</summary><p>At least two of three sources must list the same domain. Duplicate entries count once per feed. The builder removes protected names and public suffixes before release.</p></details>
+   <details><summary>How are legitimate domains protected?</summary><p>Major mail providers and privacy relays have permanent exclusions. We also protect the first 10,000 domains from each of two rankings, <a href="https://top1m.org/lists/top_email_domains">email domains seen on websites</a> and the <a href="https://majestic.com/reports/majestic-million">Majestic Million</a>. These are proxies for common use. Add your own customer and partner domains locally.</p></details>
+   <details><summary>Can I automate downloads?</summary><p>Use this stable URL to fetch the latest successful release. The file contains one lowercase domain per line. If a check fails, the previous release stays available.</p><div class="url"><code id="feed-url">https://github.com/alenperic/Temporary-Email-List-Generator/releases/latest/download/domains.txt</code><button class="copyurl" data-copy="feed-url">Copy URL</button></div></details>
+   <details><summary>How do I report a false positive?</summary><p><a href="https://github.com/alenperic/Temporary-Email-List-Generator/issues/new?title=Domain%20review%3A%20">Request a review on GitHub</a> with the domain and public evidence. Keep personal addresses, customer data and private logs out of the report.</p></details>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Alen Peric</span><a href="https://github.com/alenperic/Temporary-Email-List-Generator/blob/main/THIRD_PARTY_NOTICES.txt">Sources &amp; licenses</a><a href="https://alenperic.com/">alenperic.com</a></div></footer>
+<dialog id="subscriptions" aria-labelledby="dialog-title">
+ <button id="close" aria-label="Close">×</button><p class="eyebrow"><span></span>Weekly updates</p>
+ <h2 id="dialog-title">Subscribe to the list</h2>
+ <p>On GitHub, select <strong>Watch → Custom → Releases</strong> and apply. Each release notification links to the new text file. Email delivery depends on your GitHub settings.</p>
+ <a class="button dark" href="https://github.com/alenperic/Temporary-Email-List-Generator"><svg aria-hidden="true"><use href="#git"/></svg>Open GitHub</a>
+ <p>Prefer a feed reader? Add the Atom URL below.</p>
+ <div class="url"><code id="atom">https://github.com/alenperic/Temporary-Email-List-Generator/releases.atom</code><button class="copyurl" data-copy="atom">Copy feed</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
