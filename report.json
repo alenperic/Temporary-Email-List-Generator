@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-12-14T16:22:54Z",
+  "sha256": "55695c6ffb3f14745260f4164f985a716df221fa5c652860a3157fc19468f28f",
+  "count": 1999,
+  "feed_sizes": [
+    1000,
+    4712,
+    11743
+  ],
+  "consensus": 2032,
+  "excluded": 33,
+  "protected_unique": 19516,
+  "protected_per_ranking": 10000,
+  "added": 1999,
+  "removed": 0
+}

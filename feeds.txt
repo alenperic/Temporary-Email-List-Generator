@@ -1,0 +1,4 @@
+# Minimum distinct rows, then HTTPS URL. Use independent sources.
+800 https://raw.githubusercontent.com/castle/disposable-email-domains/master/disposable-email-domains.txt
+3000 https://raw.githubusercontent.com/7c/fakefilter/main/txt/data.txt
+8000 https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf
