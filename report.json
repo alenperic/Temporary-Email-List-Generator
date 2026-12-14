@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generated_at": "2026-12-14T16:22:54Z",
+  "generated_at": "2026-12-14T16:34:45Z",
   "sha256": "55695c6ffb3f14745260f4164f985a716df221fa5c652860a3157fc19468f28f",
   "count": 1999,
   "feed_sizes": [
@@ -12,6 +12,6 @@
   "excluded": 33,
   "protected_unique": 19516,
   "protected_per_ranking": 10000,
-  "added": 1999,
+  "added": 0,
   "removed": 0
 }
