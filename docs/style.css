@@ -1,0 +1,99 @@
+@font-face{font-family:Sora;src:url(sora.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Plex;src:url(plex-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#052f2a;--gold:#efd080;--paper:#faf8ee;--muted:#afc9bb;--mono:Plex,monospace;--line:#c6d2c5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 Sora,system-ui,sans-serif}
+::selection{color:var(--ink);background:#ffda88}
+button,input{font:inherit;color:inherit}
+a,button{cursor:pointer;color:inherit;text-decoration:none;transition:background .16s,color .16s,border-color .16s}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #4da796;outline-offset:4px}
+button{padding:0;border:none;background:none}
+svg{flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:1.25rem;height:1.25rem}
+.symbols{display:none}
+.wrap{width:min(86%,1180px);margin-inline:auto}
+header,.hero{background:var(--ink);color:var(--paper)}
+header{border-bottom:1px solid #dbeacc2b}
+nav,.navlinks,.brand,.github,.meta,.actions,.button,.privacy,.examples,footer .wrap,.eyebrow,form,.url{display:flex;align-items:center}
+nav{justify-content:space-between;min-height:5.15rem}
+.brand{font-weight:650;letter-spacing:-.04em;gap:.75rem;font-size:1.19rem}
+.monogram{color:var(--ink);background:var(--gold);display:grid;place-items:center;width:2.38rem;height:2.38rem;border-radius:50%;font-size:.96rem;font-weight:770;letter-spacing:-.075em;padding-right:2px}
+.navlinks{gap:clamp(1.35rem,3vw,3rem);font-size:.92rem}
+.github{gap:.55rem;font-weight:600}
+.navlinks a:hover,footer a:hover{color:var(--gold)}
+.layout{display:grid;grid-template-columns:55% 45%;align-items:center;position:relative;padding-block:clamp(3.6rem,5.3vw,5.5rem)}
+.hero{overflow:hidden;background:radial-gradient(ellipse at 76% 48%,#0b4a3b70,transparent 52%),var(--ink)}
+.art{width:111%;height:auto;margin:-3% 0 0 -4%}
+h1,h2,p{margin:0}
+.eyebrow{gap:.75rem;font: .84rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:#326759}
+.eyebrow span{width:2.2rem;height:2px;background:currentColor}
+.hero .eyebrow,h1 span{color:var(--gold)}
+h1{font-weight:665;font-size:clamp(2.65rem,5.15vw,4.65rem);line-height:1.09;letter-spacing:-.062em;margin:1.25rem 0}
+.lead{font-size:clamp(1rem,1.34vw,1.14rem);color:#c7dbd0;max-width:29em;line-height:1.65}
+.actions{gap:.9rem;margin-top:2rem;flex-wrap:wrap}
+.button{justify-content:center;gap:.65rem;border:1px solid transparent;min-height:3.32rem;border-radius:.5rem;padding:.68rem 1.42rem;font-size:.97rem;font-weight:600;letter-spacing:-.015em}
+.primary{background:var(--gold);color:var(--ink)}
+.primary:hover{background:#ffe2a0}
+.secondary{border-color:#91aa99}
+.secondary:hover{background:#185345;border-color:var(--muted)}
+.meta{color:var(--muted);gap:.6rem;font: .86rem/1.5 var(--mono);margin-top:1.4rem}
+.meta svg,.privacy svg{width:1.05rem;height:1.05rem}
+.check{border-bottom:1px solid var(--line);background:#f1f2e6}
+.checkrow,.details{display:grid;grid-template-columns:36% 1fr;gap:6%;padding-block:clamp(2.8rem,4.5vw,4.35rem)}
+h2{font-size:clamp(1.7rem,2.45vw,2.3rem);font-weight:650;letter-spacing:-.05em;line-height:1.24}
+.privacy{font-size:.95rem;gap:.48rem;margin-top:.65rem;color:#47685e}
+form{border-radius:.72rem;background:#fffefa;border:1px solid #aabeb0;box-shadow:0 3px 0 #063a3010;padding:.42rem;gap:.75rem}
+form:focus-within{box-shadow:0 0 0 3px #107e652c;border-color:#176c56}
+form svg{margin-left:.7rem;color:#58756b;width:1.35rem;height:1.35rem}
+input{background:none;outline:none;border:0;min-width:0;flex:auto;padding:0}
+input::placeholder{color:#5f746c}
+.dark{background:var(--ink);color:white;min-height:2.95rem;padding-inline:1.6rem}
+.dark:hover{background:#12624e}
+button:disabled{cursor:wait;opacity:.65}
+.examples{gap:.95rem;margin-top:.85rem;font: .86rem/1.5 var(--mono);color:#50695e}
+.examples button,.textlink,details a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;color:#076550}
+.examples button:hover,.textlink:hover,details a:hover{color:#092f28}
+#result:not(:empty){margin-top:1rem;overflow-wrap:anywhere}
+#result[data-hit="true"]{color:#8b3e14}
+.details{padding-block:clamp(4rem,6vw,6.7rem)}
+.details h2,dialog h2{margin-top:.8rem}
+.details p:not(.eyebrow),dialog p:not(.eyebrow){color:#425f54;margin:1rem 0 1.4rem;line-height:1.7}
+.textlink{font-size:.95rem;font-weight:600}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;font-weight:600;padding:1.3rem 0;letter-spacing:-.025em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:1.6rem/1 var(--mono);color:#346957}
+details[open] summary::after{content:'−'}
+.details details p:not(.eyebrow){margin-top:0}
+footer{background:var(--ink);color:var(--paper);font-size:.875rem}
+footer .wrap{gap:1.5rem;flex-wrap:wrap;padding-block:2rem}
+footer span{margin-right:auto}
+dialog{width:min(91vw,34rem);color:var(--ink);border-radius:1rem;background:var(--paper);padding:clamp(1.4rem,4vw,2.45rem);border:0}
+dialog::backdrop{background:#001e1ac9}
+dialog .button{width:max-content}
+dialog a+p{padding-top:1.2rem;border-top:1px solid var(--line)}
+#close{position:absolute;right:1rem;top:.75rem;font-size:1.8rem;line-height:1.2;width:2rem}
+.url{gap:1rem;justify-content:space-between;background:#e6ecdf;border-radius:.5rem;padding:.9rem 1rem}
+details .url{margin-bottom:1.4rem}
+code{font: .84rem/1.55 var(--mono);overflow-wrap:anywhere}
+.copyurl{font-size:.88rem;font-weight:600;text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
+@media(max-width:900px){
+ .wrap{width:90%}.checkrow,.details{grid-template-columns:35% 1fr;gap:4%}
+ .art{width:118%;margin-left:-6%}.button{padding-inline:1.05rem}
+ .navlinks{gap:1.2rem}.actions{gap:.65rem}
+}
+@media(max-width:760px){
+ nav{min-height:4.35rem}.navlinks a:not(.github){display:none}.brand{font-size:1.06rem}
+ .wrap{width:88%}.layout,.checkrow,.details{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+ .layout{padding-block:2.6rem 1.4rem;gap:1rem}
+ .art{width:min(80%,21rem);margin:0 auto}
+ h1{font-size:clamp(1.85rem,9.25vw,3.65rem);margin-block:1rem}
+ .lead{max-width:34rem}.meta{font-size:.8rem;margin-top:1.2rem}
+ .actions{margin-top:1.55rem;gap:.62rem;flex-wrap:nowrap}
+ .button{min-height:3rem;font-size:.92rem;padding-inline:1rem;gap:.46rem}
+ .checkrow{padding-block:2.4rem}.details{gap:2.2rem;padding-block:3.6rem}
+ form{gap:.5rem}form svg{margin-left:.3rem}form .button{min-height:2.65rem}
+ footer .wrap{gap:.7rem 1.3rem}footer span{width:100%}
+}
+@media(max-width:455px){form svg{display:none}input{margin-left:.5rem}.button{font-size:.88rem;padding-inline:.85rem}}
+@media(max-width:375px){.actions svg,.meta svg{display:none}.meta{font-size:.76rem}.button{padding-inline:.65rem}.examples{gap:.65rem}}
