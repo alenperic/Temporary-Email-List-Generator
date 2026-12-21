@@ -1,17 +1,17 @@
 {
   "version": "1.0.0",
-  "generated_at": "2026-12-14T16:34:45Z",
-  "sha256": "55695c6ffb3f14745260f4164f985a716df221fa5c652860a3157fc19468f28f",
-  "count": 1999,
+  "generated_at": "2026-12-21T18:54:59Z",
+  "sha256": "5f7f99a5b4d7709d03d64d33d1067e3a337b0688a2997f96e087a964bc2a7c60",
+  "count": 2021,
   "feed_sizes": [
     1000,
-    4712,
-    11743
+    4681,
+    11752
   ],
-  "consensus": 2032,
+  "consensus": 2054,
   "excluded": 33,
-  "protected_unique": 19516,
+  "protected_unique": 19521,
   "protected_per_ranking": 10000,
-  "added": 0,
-  "removed": 0
+  "added": 127,
+  "removed": 105
 }
